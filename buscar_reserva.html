@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Reserva | Nomad Trips</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFD500; /* Amarelo estilo Nomad */
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            /* Sombra mais suave para contrastar com o amarelo */
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Animação suave para o input - Agora muda para preto */
+        .input-group:focus-within label {
+            color: #000000; 
+        }
+        .input-group:focus-within i {
+            color: #000000;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Card Principal -->
+    <div class="relative z-10 w-full max-w-md glass-panel rounded-2xl overflow-hidden">
+        
+        <!-- Cabeçalho -->
+        <div class="bg-black p-6 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/20 mb-3 text-white">
+                <i class="fas fa-plane-departure text-xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-white tracking-wide">Nomad Trips</h1>
+            <p class="text-gray-400 text-sm mt-1">Gerencie sua próxima aventura</p>
+        </div>
+
+        <!-- Conteúdo do Formulário -->
+        <div class="p-8">
+            <h2 class="text-gray-800 text-lg font-semibold mb-6 text-center">Acesse sua Reserva</h2>
+
+            <form id="reservationForm" class="space-y-5">
+                
+                <!-- Input Número da Reserva -->
+                <div class="input-group">
+                    <label for="reservationId" class="block text-sm font-medium text-gray-700 mb-1">Número da Reserva</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-ticket-alt text-gray-400 transition-colors"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="reservationId" 
+                            name="reservationId" 
+                            required
+                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-all bg-white placeholder-gray-400 text-gray-900 sm:text-sm"
+                            placeholder="Ex: NMD-123456"
+                        >
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 ml-1">Começa com "NMD-" (ex: NMD-123456)</p>
+                </div>
+
+                <!-- Input Email -->
+                <div class="input-group">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email da Reserva</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-400 transition-colors"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-black transition-all bg-white placeholder-gray-400 text-gray-900 sm:text-sm"
+                            placeholder="seu@email.com"
+                        >
+                    </div>
+                </div>
+
+                <!-- Mensagem de Erro (Oculta por padrão) -->
+                <div id="errorMessage" class="hidden text-red-500 text-sm text-center bg-red-50 p-2 rounded-md border border-red-100">
+                    <i class="fas fa-exclamation-circle mr-1"></i> Por favor, verifique os dados informados.
+                </div>
+
+                <!-- Botão -->
+                <button 
+                    type="submit" 
+                    id="submitBtn"
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-semibold text-white bg-black hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                    <span id="btnText">Buscar Minha Viagem</span>
+                    <i id="btnIcon" class="fas fa-arrow-right ml-2 mt-0.5"></i>
+                    <!-- Spinner de loading (oculto) -->
+                    <svg id="loadingSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Rodapé do Card -->
+        <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center text-xs text-gray-500">
+            <span>&copy; Nomad Trips</span>
+            <a href="#" class="hover:text-black transition-colors">Precisa de ajuda?</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o envio padrão do formulário
+
+            const idInput = document.getElementById('reservationId');
+            const emailInput = document.getElementById('email');
+            const errorMessage = document.getElementById('errorMessage');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Resetar estados
+            errorMessage.classList.add('hidden');
+            idInput.classList.remove('border-red-500');
+            
+            // Obter e limpar o valor do ID
+            let rawId = idInput.value.trim().toUpperCase();
+
+            // Validação simples
+            if (rawId.length < 3) {
+                showError('Número da reserva inválido.');
+                return;
+            }
+
+            // Lógica para garantir o formato NMD-XXXXXX
+            let finalId;
+            if (rawId.startsWith('NMD-')) {
+                finalId = rawId;
+            } else {
+                // Se o usuário digitou apenas números ou esqueceu o prefixo
+                // Remove qualquer traço anterior apenas para garantir limpeza e adiciona o prefixo
+                finalId = 'NMD-' + rawId.replace(/^NMD-?/g, ''); 
+            }
+
+            // Simular estado de carregamento para melhor UX
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+            btnText.innerText = 'Localizando...';
+            btnIcon.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+
+            // Pequeno delay artificial para sensação de processamento (opcional, pode remover se quiser redirecionar instantaneamente)
+            setTimeout(() => {
+                // Construir a URL final
+                // URL Alvo: https://www.nomadtrips.com.br/secure/trip-detail.xhtml?id=NMD-XXXXXX
+                const targetUrl = `https://www.nomadtrips.com.br/secure/trip-detail.xhtml?id=${encodeURIComponent(finalId)}`;
+                
+                // Redirecionar
+                window.location.href = targetUrl;
+            }, 800);
+        });
+
+        function showError(msg) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.innerText = msg; // Atualiza o texto se necessário
+            errorMessage.innerHTML = `<i class="fas fa-exclamation-circle mr-1"></i> ${msg}`;
+            errorMessage.classList.remove('hidden');
+            document.getElementById('reservationId').classList.add('border-red-500');
+        }
+
+        // Formatação automática enquanto digita (Opcional - UX Helper)
+        const idField = document.getElementById('reservationId');
+        idField.addEventListener('blur', function() {
+            let val = this.value.trim().toUpperCase();
+            if (val && !val.startsWith('NMD-') && val.length > 0) {
+                // Sugere visualmente o prefixo se o usuário sair do campo sem digitar
+                this.value = 'NMD-' + val;
+            }
+        });
+    </script>
+</body>
+</html>
